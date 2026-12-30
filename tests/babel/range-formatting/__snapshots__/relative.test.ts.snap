@@ -1,0 +1,245 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`'(1) JSX attribute nested in several l…' > expectation 1`] = `
+"//-----------------------------------------------------------------------------| printWidth=80 (in snapshot)
+export function Card({ active }) {
+  if (active) {
+    return (
+      <section>
+        <div>
+          <span
+            className="lorem ipsum dolor sit amet consectetur adipiscing elit proin ex massa
+              hendrerit eu posuere eu volutpat id neque pellentesque"
+          >
+            text
+          </span>
+        </div>
+      </section>
+    );
+  }
+
+  return null;
+}
+"
+`;
+
+exports[`'(2) custom function in a callback' > expectation 1`] = `
+"//-----------------------------------------------------------------------------| printWidth=80 (in snapshot)
+export function List({ items }) {
+  return items.map((item) => {
+    if (item.visible) {
+      const className = cn(
+        \`lorem ipsum dolor sit amet consectetur adipiscing elit proin ex massa hendrerit
+        eu posuere eu volutpat id neque pellentesque\`,
+        item.active &&
+          \`lorem ipsum dolor sit amet consectetur adipiscing elit proin ex massa hendrerit
+          eu posuere eu volutpat id neque pellentesque\`,
+      );
+
+      return <li className={className}>{item.label}</li>;
+    }
+
+    return null;
+  });
+}
+"
+`;
+
+exports[`'(3) template literal with an expressi…' > expectation 1`] = `
+"//-----------------------------------------------------------------------------| printWidth=80 (in snapshot)
+export function Button({ active }) {
+  if (active) {
+    return (
+      <div>
+        <button
+          className={\`lorem ipsum dolor sit amet consectetur adipiscing elit proin ex
+            massa \${
+              active
+                ? \`lorem ipsum dolor sit amet consectetur adipiscing elit proin ex massa
+                  hendrerit eu posuere eu volutpat id neque pellentesque\`
+                : ""
+            }\`}
+        >
+          text
+        </button>
+      </div>
+    );
+  }
+
+  return null;
+}
+"
+`;
+
+exports[`'(4) multi-line string and multiple st…' > expectation 1`] = `
+"//-----------------------------------------------------------------------------| printWidth=80 (in snapshot)
+export function Note() {
+  if (true) {
+    const message = \`first line
+      second line
+  third line\`;
+    return (
+      <p
+        className="lorem ipsum dolor sit amet consectetur adipiscing elit proin ex massa
+          hendrerit eu posuere eu volutpat id neque pellentesque"
+      >
+        {message}
+      </p>
+    );
+  }
+
+  return null;
+}
+"
+`;
+
+exports[`'(5) range in the middle of a class na…' > expectation 1`] = `
+"//-----------------------------------------------------------------------------| printWidth=80 (in snapshot)
+export function Card({ active }) {
+  if (active) {
+    return (
+      <section>
+        <div>
+          <span
+            className="lorem ipsum dolor sit amet consectetur adipiscing elit proin ex massa
+              hendrerit eu posuere eu volutpat id neque pellentesque"
+          >
+            text
+          </span>
+        </div>
+      </section>
+    );
+  }
+
+  return null;
+}
+"
+`;
+
+exports[`'(6) range covering the whole text' > expectation 1`] = `
+"export function Card({ active }) {
+  if (active) {
+    return (
+      <section>
+        <div>
+          <span
+            className="lorem ipsum dolor sit amet consectetur adipiscing elit proin ex massa
+              hendrerit eu posuere eu volutpat id neque pellentesque"
+          >
+            text
+          </span>
+        </div>
+      </section>
+    );
+  }
+
+  return null;
+}
+"
+`;
+
+exports[`'(7) whitespace-only range' > expectation 1`] = `
+"//-----------------------------------------------------------------------------| printWidth=80 (in snapshot)
+export function Card({ active }) {
+  if (active) {
+    return (
+      <section>
+        <div>
+          <span
+            className="lorem ipsum dolor sit amet consectetur adipiscing elit proin ex massa
+              hendrerit eu posuere eu volutpat id neque pellentesque"
+          >
+            text
+          </span>
+        </div>
+      </section>
+    );
+  }
+
+  return null;
+}
+"
+`;
+
+exports[`'(8) comments' > expectation 1`] = `
+"//-----------------------------------------------------------------------------| printWidth=80 (in snapshot)
+export function Card() {
+  if (true) {
+    // leading comment
+    return (
+      <section>
+        {/* comment */}
+        <div
+          // line comment
+          className="lorem ipsum dolor sit amet consectetur adipiscing elit proin ex massa
+            hendrerit eu posuere eu volutpat id neque pellentesque"
+        >
+          text
+        </div>
+      </section>
+    );
+  }
+
+  return null;
+}
+"
+`;
+
+exports[`'(9) CRLF' > expectation 1`] = `
+"//-----------------------------------------------------------------------------| printWidth=80 (in snapshot)
+export function Card({ active }) {
+  if (active) {
+    return (
+      <section>
+        <div>
+          <span
+            className="lorem ipsum dolor sit amet consectetur adipiscing elit proin ex massa
+              hendrerit eu posuere eu volutpat id neque pellentesque"
+          >
+            text
+          </span>
+        </div>
+      </section>
+    );
+  }
+
+  return null;
+}
+"
+`;
+
+exports[`'(10) cursor offset' > expectation 1`] = `
+"//-----------------------------------------------------------------------------| printWidth=80 (in snapshot)
+export function Card({ active }) {
+  if (active) {
+    return (
+      <section>
+        <div>
+          <span
+            className="lorem ipsum dolor sit amet consectetur adipiscing elit proin ex massa
+              hendrerit eu posuere eu volutpat id neque pellentesque"
+          >
+            text
+          </span>
+        </div>
+      </section>
+    );
+  }
+
+  return null;
+}
+"
+`;
+
+exports[`'(11) no class name in the range' > expectation 1`] = `
+"//-----------------------------------------------------------------------------| printWidth=80 (in snapshot)
+export function f(a) {
+  if (a) {
+    const b = { c: 1 };
+    return b;
+  }
+
+  return null;
+}
+"
+`;

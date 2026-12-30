@@ -1,0 +1,28 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`'(1) range without class names' > expectation 1`] = `
+"
+const a   =   1;
+function f() {
+  const b = 2;
+  return <div className="lorem ipsum dolor sit amet consectetur adipiscing elit proin ex massa hendrerit eu posuere eu volutpat id neque pellentesque">{b}</div>;
+}
+"
+`;
+
+exports[`'(2) range with a class name' > expectation 1`] = `
+"
+const a   =   1;
+function f() {
+  const b    =    2;
+  return (
+    <div
+      className="lorem ipsum dolor sit amet consectetur adipiscing elit proin ex massa
+        hendrerit eu posuere eu volutpat id neque pellentesque"
+    >
+      {b}
+    </div>
+  );
+}
+"
+`;

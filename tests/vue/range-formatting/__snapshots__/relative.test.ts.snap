@@ -1,0 +1,23 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`'(1) range in a nested element' > expectation 1`] = `
+"<template>
+  <section>
+    <div>
+      <span
+        class="lorem ipsum dolor sit amet consectetur adipiscing elit proin ex massa
+          hendrerit eu posuere eu volutpat id neque pellentesque"
+        :class="[
+          \`lorem ipsum dolor sit amet consectetur adipiscing elit proin ex massa hendrerit
+          eu posuere eu volutpat id neque pellentesque\`,
+        ]"
+        >text</span
+      >
+    </div>
+  </section>
+</template>
+
+<script setup>
+const a = 1;
+</script>"
+`;

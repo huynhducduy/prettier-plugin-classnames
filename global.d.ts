@@ -54,5 +54,22 @@ declare global {
   type FormattedTextAST = {
     type: 'FormattedText';
     body: string;
+    /**
+     * Offsets of the parsed text, that is, the whole text.
+     */
+    range: [number, number];
+  };
+
+  /**
+   * Returned by the parse of the whole text when range formatting. Prettier only uses it to calculate the range to format, and never prints it.
+   *
+   * Prettier treats a node as a candidate for the range only if it is a "source element": for JavaScript parsers, a node whose type ends with `Statement` (among others), for the `vue` parser, a node whose `tag` is not `root`.
+   */
+  type FormattedRangeAST = {
+    type: 'FormattedRangeStatement';
+    /**
+     * Offsets of the range to format. An empty range means there is nothing to format.
+     */
+    range: [number, number];
   };
 }

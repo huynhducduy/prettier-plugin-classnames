@@ -617,10 +617,15 @@ export async function parseLineByLineAndReplaceAsync({
   formattedText,
   ast,
   options,
+  targetRange,
 }: {
   formattedText: string;
   ast: AST;
   options: ResolvedOptions;
+  /**
+   * If given, only class names entirely within this range are replaced. Used for range formatting, where text outside the range must not be changed.
+   */
+  targetRange?: NodeRange;
 }): Promise<string> {
   if (formattedText === '') {
     return formattedText;
@@ -658,6 +663,14 @@ export async function parseLineByLineAndReplaceAsync({
     default: {
       break;
     }
+  }
+
+  if (targetRange) {
+    const [targetRangeStart, targetRangeEnd] = targetRange;
+
+    targetClassNameNodes = targetClassNameNodes.filter(
+      ({ range: [start, end] }) => targetRangeStart <= start && end <= targetRangeEnd,
+    );
   }
 
   const structuredClassNameNodes = structuringClassNameNodes(targetClassNameNodes);

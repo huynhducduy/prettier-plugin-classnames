@@ -8,15 +8,21 @@ function f() {
 }
 `;
 
-export const fixtures: Fixture[] = [
+export const fixtures: Omit<Fixture, 'output'>[] = [
   {
-    name: '(1) range formatting does not throw',
+    name: '(1) range without class names',
     input,
-    // Range formatting is not supported yet (#24), so the input is returned unchanged.
-    output: input,
     options: {
       rangeStart: input.indexOf('const b'),
-      rangeEnd: input.indexOf('return'),
+      rangeEnd: input.indexOf('const b') + 7,
+    },
+  },
+  {
+    name: '(2) range with a class name',
+    input,
+    options: {
+      rangeStart: input.indexOf('return'),
+      rangeEnd: input.indexOf('return') + 6,
     },
   },
 ];

@@ -27,5 +27,5 @@ export type Fixture = {
   name: string;
   input: string;
   output: string;
-  options?: Partial<PrettierBaseOptions & ThisPluginOptions>;
+  options?: Partial<PrettierBaseOptions & ThisPluginOptions & { cursorOffset: number }>;
 };

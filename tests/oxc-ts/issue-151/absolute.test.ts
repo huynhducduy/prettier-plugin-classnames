@@ -1,4 +1,4 @@
-import { thisPlugin, testEach } from '../../adaptor';
+import { thisPlugin, testSnapshotEach } from '../../adaptor';
 import { baseOptions } from '../../settings';
 import { fixtures } from './fixtures';
 
@@ -9,4 +9,4 @@ const options = {
   endingPosition: 'absolute',
 };
 
-testEach(fixtures, options);
+testSnapshotEach(fixtures, options);
