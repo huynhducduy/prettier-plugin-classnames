@@ -32,6 +32,11 @@ function transformParser(
   let refinedParser = defaultParser;
 
   return {
+    /**
+     * Prettier calls `locStart` and `locEnd` on the returned AST when range formatting (`rangeStart` or `rangeEnd` is set). The `FormattedText` node has no source location, so these fallbacks are for parsers that don't have a default parser (e.g. `oxc`). Otherwise, it would throw `TypeError: locStart is not a function`.
+     */
+    locStart: () => 0,
+    locEnd: () => 0,
     ...(refinedParser ?? {}),
     // @ts-expect-error
     parse: async (text: string, options: ResolvedOptions): Promise<FormattedTextAST> => {
